@@ -1,0 +1,237 @@
+{% extends 'base.html' %} {% block content %}
+
+<div class="delete-wrapper">
+  <div class="delete-card">
+    <!-- Warning Icon -->
+    <div class="warning-icon">⚠</div>
+
+    <!-- Header -->
+    <h1 class="delete-title">Confirm Deletion</h1>
+
+    <p class="delete-message">
+      Are you sure you want to permanently delete
+
+      <span class="file-name"> "{{ object.title }}" </span> ?
+    </p>
+
+    <p class="delete-subtext">
+      This action cannot be undone and the file will be permanently removed from
+      your cloud vault.
+    </p>
+
+    <!-- Form -->
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="delete-buttons">
+        <!-- Cancel -->
+        <a href="{% url 'file-list' %}" class="cancel-btn"> Cancel </a>
+
+        <!-- Delete -->
+        <button type="submit" class="delete-btn">Yes, Delete</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .delete-wrapper {
+    width: 100%;
+    min-height: 72vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .delete-card {
+    width: 100%;
+    max-width: 620px;
+
+    padding: 50px 45px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+      0 10px 40px rgba(0, 0, 0, 0.45),
+      inset 0 0 20px rgba(255, 255, 255, 0.03);
+
+    text-align: center;
+
+    position: relative;
+    overflow: hidden;
+
+    transition: 0.4s ease;
+  }
+
+  .delete-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    background: radial-gradient(
+      circle,
+      rgba(255, 82, 82, 0.08),
+      transparent 70%
+    );
+
+    top: -120px;
+    right: -120px;
+  }
+
+  .delete-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+      0 18px 45px rgba(0, 0, 0, 0.55),
+      0 0 25px rgba(255, 82, 82, 0.08);
+  }
+
+  .warning-icon {
+    width: 90px;
+    height: 90px;
+
+    margin: 0 auto 25px;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 2.8rem;
+
+    background: linear-gradient(135deg, #8b0000, #c62828);
+
+    color: white;
+
+    box-shadow: 0 10px 30px rgba(198, 40, 40, 0.3);
+  }
+
+  .delete-title {
+    color: #ffcccb;
+
+    font-size: 2.3rem;
+
+    margin-bottom: 18px;
+
+    font-family: "Playfair Display", serif;
+  }
+
+  .delete-message {
+    color: #f5ebe0;
+
+    font-size: 1.1rem;
+
+    line-height: 1.7;
+
+    margin-bottom: 16px;
+  }
+
+  .file-name {
+    color: #ff8a80;
+    font-weight: 700;
+  }
+
+  .delete-subtext {
+    color: #d7ccc8;
+
+    font-size: 0.92rem;
+
+    margin-bottom: 35px;
+
+    line-height: 1.6;
+  }
+
+  .delete-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cancel-btn {
+    min-width: 160px;
+
+    padding: 14px 20px;
+
+    border-radius: 14px;
+
+    text-decoration: none;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    color: #efebe9;
+
+    font-weight: 600;
+
+    transition: 0.3s ease;
+  }
+
+  .cancel-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+
+    color: white;
+
+    transform: translateY(-2px);
+  }
+
+  .delete-btn {
+    min-width: 160px;
+
+    border: none;
+
+    padding: 14px 20px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, #8b0000, #c62828);
+
+    color: white;
+
+    font-weight: 700;
+
+    transition: 0.35s ease;
+  }
+
+  .delete-btn:hover {
+    transform: translateY(-2px);
+
+    background: linear-gradient(135deg, #c62828, #ef5350);
+
+    box-shadow: 0 10px 25px rgba(198, 40, 40, 0.35);
+  }
+
+  @media (max-width: 768px) {
+    .delete-card {
+      padding: 35px 25px;
+      border-radius: 24px;
+    }
+
+    .delete-title {
+      font-size: 1.9rem;
+    }
+
+    .delete-buttons {
+      flex-direction: column;
+    }
+
+    .cancel-btn,
+    .delete-btn {
+      width: 100%;
+    }
+  }
+</style>
+
+{% endblock %}

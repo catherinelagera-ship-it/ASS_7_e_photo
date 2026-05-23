@@ -1,0 +1,191 @@
+{% extends 'base.html' %} {% block content %}
+
+<div class="signup-container">
+  <div class="signup-card">
+    <div class="signup-header">
+      <h1>Create Account</h1>
+      <p>Join your secure digital photo vault</p>
+    </div>
+
+    <form method="POST">
+      {% csrf_token %} {% for field in form %}
+
+      <div class="form-group">
+        <label> {{ field.label }} </label>
+
+        {{ field }} {% if field.help_text %}
+        <small class="help-text"> {{ field.help_text|safe }} </small>
+        {% endif %} {% for error in field.errors %}
+        <div class="error-text">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      {% endfor %}
+
+      <button type="submit" class="signup-btn">Sign Up</button>
+
+      <div class="login-link">
+        Already have an account?
+        <a href="{% url 'login' %}"> Log In </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .signup-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+  }
+
+  .signup-card {
+    width: 100%;
+    max-width: 520px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 28px;
+
+    padding: 45px;
+
+    box-shadow:
+      0 10px 40px rgba(0, 0, 0, 0.4),
+      inset 0 0 15px rgba(255, 255, 255, 0.03);
+
+    transition: 0.4s ease;
+  }
+
+  .signup-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+      0 15px 45px rgba(0, 0, 0, 0.55),
+      0 0 20px rgba(255, 255, 255, 0.06);
+  }
+
+  .signup-header {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+
+  .signup-header h1 {
+    color: #f5ebe0;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    font-family: "Playfair Display", serif;
+  }
+
+  .signup-header p {
+    color: #d7ccc8;
+    font-size: 0.95rem;
+  }
+
+  .form-group {
+    margin-bottom: 22px;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #efebe9;
+    font-weight: 500;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 14px 16px;
+
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: rgba(255, 255, 255, 0.06);
+
+    color: #fff;
+
+    outline: none;
+
+    transition: 0.3s ease;
+  }
+
+  .form-group input:focus {
+    border-color: #bcaaa4;
+    background: rgba(255, 255, 255, 0.09);
+
+    box-shadow: 0 0 0 4px rgba(188, 170, 164, 0.12);
+  }
+
+  .help-text {
+    display: block;
+    margin-top: 8px;
+    color: #d7ccc8;
+    font-size: 0.78rem;
+  }
+
+  .error-text {
+    margin-top: 8px;
+    color: #ff8a80;
+    font-size: 0.85rem;
+  }
+
+  .signup-btn {
+    width: 100%;
+    border: none;
+
+    padding: 14px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, #6d4c41, #8d6e63);
+
+    color: white;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    transition: 0.35s ease;
+
+    margin-top: 10px;
+  }
+
+  .signup-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #8d6e63, #a1887f);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  .login-link {
+    text-align: center;
+    margin-top: 25px;
+    color: #efebe9;
+  }
+
+  .login-link a {
+    color: #d7b899;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .login-link a:hover {
+    color: #fff;
+  }
+
+  @media (max-width: 768px) {
+    .signup-card {
+      padding: 30px 24px;
+      border-radius: 22px;
+    }
+
+    .signup-header h1 {
+      font-size: 1.8rem;
+    }
+  }
+</style>
+
+{% endblock %}

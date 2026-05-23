@@ -1,0 +1,134 @@
+{% extends 'base.html' %} {% block content %}
+
+<style>
+  /* Glass upload card */
+  .card {
+    background: rgba(62, 39, 35, 0.35) !important;
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(141, 110, 99, 0.25) !important;
+    border-radius: 22px;
+    color: #f5ebe0;
+    transition: 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+  }
+
+  /* Title */
+  .card-title {
+    color: #f5ebe0;
+    font-family: "Playfair Display", serif;
+  }
+
+  /* Labels */
+  .form-label {
+    color: #f5ebe0 !important;
+  }
+
+  /* Inputs */
+  input[type="text"],
+  input[type="file"] {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(141, 110, 99, 0.4) !important;
+    color: #f5ebe0 !important;
+    border-radius: 10px;
+  }
+
+  input:focus {
+    outline: none !important;
+    box-shadow: 0 0 10px rgba(141, 110, 99, 0.5) !important;
+    border-color: #a1887f !important;
+  }
+
+  /* Help text */
+  .form-text {
+    color: #c7b1a8 !important;
+  }
+
+  /* Primary button */
+  .btn-dark {
+    background: linear-gradient(135deg, #6d4c41, #8d6e63) !important;
+    border: none !important;
+    color: #fff !important;
+    border-radius: 12px;
+    transition: 0.3s ease;
+  }
+
+  .btn-dark:hover {
+    transform: scale(1.03);
+    background: linear-gradient(135deg, #8d6e63, #a1887f) !important;
+  }
+
+  /* Cancel link */
+  a.text-muted {
+    color: #c7b1a8 !important;
+  }
+
+  a.text-muted:hover {
+    color: #f5ebe0 !important;
+  }
+
+  /* Cursor glow reuse */
+  body::before {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.08),
+      transparent 70%
+    );
+    top: var(--y);
+    left: var(--x);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+    transition: all 0.08s linear;
+  }
+</style>
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0 mt-5">
+      <div class="card-body p-5">
+        <h3 class="card-title text-center mb-4">Upload to Vault</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label fw-bold text-secondary">
+              File Title
+            </label>
+            {{ form.title }}
+            <div class="form-text">{{ form.title.help_text }}</div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-bold text-secondary">
+              Select Document
+            </label>
+            {{ form.document }}
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-dark btn-lg">
+              Secure Upload
+            </button>
+
+            <a
+              href="{% url 'file-list' %}"
+              class="btn btn-link text-muted text-decoration-none"
+            >
+              Cancel
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

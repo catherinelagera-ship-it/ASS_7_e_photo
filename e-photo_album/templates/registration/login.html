@@ -1,0 +1,254 @@
+{% extends 'base.html' %} {% load static %} {% block title %} Log In |
+CloudVault Photo Album Management {% endblock %} {% block extra_css %}
+
+<style>
+  body {
+    background:
+      radial-gradient(
+        circle at top left,
+        rgba(141, 110, 99, 0.25),
+        transparent 35%
+      ),
+      radial-gradient(
+        circle at bottom right,
+        rgba(78, 52, 46, 0.4),
+        transparent 40%
+      ),
+      linear-gradient(135deg, #1f1411, #3e2723, #5d4037) !important;
+
+    overflow-x: hidden;
+  }
+
+  .login-wrapper {
+    width: 100%;
+    min-height: 72vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 500px;
+
+    padding: 45px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+      0 10px 40px rgba(0, 0, 0, 0.45),
+      inset 0 0 20px rgba(255, 255, 255, 0.03);
+
+    transition: 0.4s ease;
+
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-card::before {
+    content: "";
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.08),
+      transparent 70%
+    );
+
+    top: -120px;
+    right: -120px;
+  }
+
+  .login-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+      0 18px 45px rgba(0, 0, 0, 0.55),
+      0 0 25px rgba(255, 255, 255, 0.06);
+  }
+
+  .login-title {
+    text-align: center;
+    margin-bottom: 10px;
+
+    font-size: 2.3rem;
+    color: #f5ebe0;
+
+    font-family: "Playfair Display", serif;
+  }
+
+  .login-subtitle {
+    text-align: center;
+    color: #d7ccc8;
+    margin-bottom: 35px;
+    font-size: 0.95rem;
+  }
+
+  .form-group {
+    margin-bottom: 22px;
+  }
+
+  .form-label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #efebe9;
+    font-weight: 500;
+  }
+
+  .custom-input {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border-radius: 14px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: rgba(255, 255, 255, 0.06);
+
+    color: #fff;
+
+    outline: none;
+
+    transition: 0.3s ease;
+  }
+
+  .custom-input:focus {
+    border-color: #bcaaa4;
+
+    background: rgba(255, 255, 255, 0.09);
+
+    box-shadow: 0 0 0 4px rgba(188, 170, 164, 0.12);
+  }
+
+  .custom-input::placeholder {
+    color: #d7ccc8;
+  }
+
+  .login-btn {
+    width: 100%;
+
+    border: none;
+
+    padding: 14px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, #6d4c41, #8d6e63);
+
+    color: white;
+
+    font-weight: 600;
+
+    transition: 0.35s ease;
+
+    margin-top: 8px;
+  }
+
+  .login-btn:hover {
+    transform: translateY(-2px);
+
+    background: linear-gradient(135deg, #8d6e63, #a1887f);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  .bottom-link {
+    margin-top: 28px;
+    padding-top: 22px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    text-align: center;
+
+    color: #efebe9;
+  }
+
+  .bottom-link a {
+    color: #d7b899;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: 0.3s ease;
+  }
+
+  .bottom-link a:hover {
+    color: #fff;
+  }
+
+  .form-text {
+    color: #d7ccc8 !important;
+    font-size: 0.78rem;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 768px) {
+    .login-card {
+      padding: 30px 24px;
+      border-radius: 24px;
+    }
+
+    .login-title {
+      font-size: 1.9rem;
+    }
+  }
+</style>
+
+{% endblock %} {% block content %}
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <h2 class="login-title">Access Your Vault</h2>
+
+    <p class="login-subtitle">Please log in to manage your private albums</p>
+
+    <form method="POST" action="{% url 'login' %}">
+      {% csrf_token %} {% for field in form %}
+
+      <div class="form-group">
+        <label for="{{ field.id_for_label }}" class="form-label">
+          {{ field.label }}
+        </label>
+
+        <input
+          type="{{ field.field.widget.input_type }}"
+          name="{{ field.html_name }}"
+          id="{{ field.id_for_label }}"
+          class="custom-input"
+          required
+        />
+
+        {% if field.help_text %}
+        <div class="form-text">{{ field.help_text }}</div>
+        {% endif %} {% for error in field.errors %}
+        <div class="text-danger small mt-2">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      {% endfor %}
+
+      <button type="submit" class="login-btn">Log In</button>
+    </form>
+
+    <div class="bottom-link">
+      Don't have an account?
+
+      <a href="{% url 'signup' %}"> Create one here </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
